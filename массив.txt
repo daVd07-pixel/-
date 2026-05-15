@@ -1,0 +1,26 @@
+def sum_negative_between_min_max(arr):
+    if len(arr) < 3:
+        return 0  # Если элементов меньше 3, между min и max ничего быть не может
+    
+    # Находим индексы минимального и максимального элементов
+    min_idx = arr.index(min(arr))
+    max_idx = arr.index(max(arr))
+    
+    # Определяем границы диапазона (левый и правый край)
+    left = min(min_idx, max_idx)
+    right = max(min_idx, max_idx)
+    
+    # Суммируем отрицательные элементы между границами
+    sum_negatives = 0
+    for i in range(left + 1, right):
+        if arr[i] < 0:
+            sum_negatives += arr[i]
+    
+    return sum_negatives
+
+# Пример использования
+A = [-10, -5, -2, 7, -1, 15]
+result = sum_negative_between_min_max(A)
+print(f"Сумма отрицательных элементов между min и max: {result}")
+
+
